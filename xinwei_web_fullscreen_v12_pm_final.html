@@ -1,0 +1,1309 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>心位 · HeartPlace</title>
+  <style>
+    :root{
+      --bg:#eef5ff;
+      --bg2:#fff8f4;
+      --card:rgba(255,255,255,.92);
+      --line:#dbe7f7;
+      --text:#10233f;
+      --sub:#60748d;
+      --soft:#f5f9ff;
+      --primary:#2457d6;
+      --primary-deep:#173b78;
+      --primary-2:#4da2ff;
+      --mint:#a7f3d0;
+      --warn:#fff7e7;
+      --warn-line:#f2e2b4;
+      --shadow:0 16px 34px rgba(15,35,65,.10);
+      --shadow-lg:0 26px 70px rgba(15,23,42,.18);
+      --radius:28px;
+      --radius-sm:20px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(77,162,255,.18), transparent 24%),
+        radial-gradient(circle at top right, rgba(123,231,244,.18), transparent 24%),
+        radial-gradient(circle at bottom left, rgba(255,183,161,.16), transparent 28%),
+        linear-gradient(180deg,#f7fbff 0%, #eef5ff 46%, #fff7f2 100%);
+      overflow:hidden;
+    }
+    @media (min-width: 768px){
+      body{background:linear-gradient(180deg,#f7fbff 0%, #eef5ff 50%, #fff7f2 100%)}
+      .app-shell{max-width:640px}
+    }
+    .app-shell{
+      width:100%;
+      min-height:100dvh;
+      margin:0 auto;
+      background:linear-gradient(180deg,#f8fbff 0%, #ffffff 44%, #f6fbff 100%);
+      position:relative;
+      overflow:hidden;
+    }
+    @media (min-width: 768px){
+      body{background:linear-gradient(180deg,#f7fbff 0%, #eef5ff 50%, #fff7f2 100%)}
+      .app-shell{max-width:640px}
+    }
+    .brand{
+      height:52px;
+      padding-top:max(0px, env(safe-area-inset-top));
+      border-bottom:1px solid rgba(230,233,247,.85);
+      display:flex;align-items:center;justify-content:center;font-size:12px;letter-spacing:.28em;color:#8f98aa;
+      background:rgba(255,255,255,.82);backdrop-filter:blur(14px);position:sticky;top:0;z-index:20
+    }
+    .screen{
+      height:calc(100dvh - 56px - env(safe-area-inset-top));
+      padding:18px 18px 18px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      overflow-y:auto;
+      overflow-x:hidden;
+      -webkit-overflow-scrolling:touch;
+      overscroll-behavior:contain;
+      padding-bottom:calc(112px + env(safe-area-inset-bottom));
+      position:relative;
+      z-index:10;
+      min-height:0;
+    }
+    .fade{animation:fade .22s ease}
+    @keyframes fade{from{opacity:.38;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    h1,h2,h3,p{margin:0}
+    h1{font-size:32px;line-height:1.12;letter-spacing:-.04em}
+    h2{font-size:24px;line-height:1.2;letter-spacing:-.03em}
+    h3{font-size:18px;line-height:1.3;letter-spacing:-.02em}
+    .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#93a1b4}
+    .body{font-size:13px;line-height:1.65;color:var(--sub)}
+    .tiny{font-size:11px;line-height:1.5;color:#8da0b7}
+    .question{font-size:24px;line-height:1.32;font-weight:700;letter-spacing:-.03em;color:#111827}
+    .center{text-align:center}
+    .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .spacer{flex:1}
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;
+      background:rgba(255,255,255,.96);box-shadow:0 8px 24px rgba(77,91,179,.08);font-size:12px;color:#61677c;width:max-content
+    }
+    .card{
+      background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+      padding:14px;box-shadow:var(--shadow);backdrop-filter:blur(16px)
+    }
+    .card.soft{background:var(--soft)}
+    .hero{
+      position:relative;overflow:hidden;color:#fff;border:none;
+      background:linear-gradient(135deg,#0e2341 0%, #173b78 42%, #2457d6 76%, #4da2ff 100%);
+      box-shadow:var(--shadow-lg)
+    }
+    .hero.ai{background:linear-gradient(135deg,#173b78 0%, #2457d6 48%, #4da2ff 76%, #a7f3d0 100%)}
+    .hero.echo{background:linear-gradient(135deg,#173b78 0%, #2457d6 44%, #4da2ff 70%, #7be7f4 100%)}
+    .hero.warm{background:linear-gradient(135deg,#173b78 0%, #2457d6 38%, #4da2ff 68%, #ffb7a1 100%)}
+    .audio-box{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      padding:16px 16px;border-radius:22px;border:1.5px dashed #c9d7ee;
+      background:linear-gradient(180deg,#fbfdff 0%, #f5f9ff 100%);
+      transition:.24s ease;
+    }
+    .audio-box.recording{
+      border-color:#6aa6ff;
+      background:linear-gradient(135deg,rgba(36,87,214,.08) 0%, rgba(77,162,255,.12) 100%);
+      box-shadow:0 12px 30px rgba(36,87,214,.12);
+    }
+    .audio-meta{display:flex;align-items:center;gap:10px}
+    .record-dot{
+      width:10px;height:10px;border-radius:999px;background:#d6deeb;flex:none;
+      transition:.2s ease;
+    }
+    .audio-box.recording .record-dot{
+      background:#ff4d67;
+      box-shadow:0 0 0 0 rgba(255,77,103,.45);
+      animation:recordPulse 1.2s infinite;
+    }
+    .audio-status{display:flex;flex-direction:column}
+    .audio-btn{
+      position:relative;
+      width:74px;height:74px;border:none;border-radius:999px;flex:none;
+      background:linear-gradient(135deg,#1f4db2 0%, #2b63ea 45%, #4da2ff 100%);
+      color:#fff;font-size:26px;font-weight:700;
+      box-shadow:0 18px 36px rgba(36,87,214,.22);
+      display:flex;align-items:center;justify-content:center;
+      user-select:none;-webkit-user-select:none;touch-action:none;
+      transition:transform .12s ease, box-shadow .18s ease, filter .18s ease;
+      overflow:visible;
+    }
+    .audio-btn:active{transform:scale(.97)}
+    .audio-box.recording .audio-btn{
+      transform:scale(1.04);
+      box-shadow:0 22px 42px rgba(36,87,214,.28);
+      filter:saturate(1.05);
+    }
+    .audio-btn .mic-icon{position:relative;z-index:3}
+    .audio-btn .wave{
+      position:absolute;inset:-8px;border-radius:999px;border:2px solid rgba(77,162,255,.40);
+      opacity:0;transform:scale(.85);pointer-events:none;
+    }
+    .audio-box.recording .audio-btn .wave{
+      animation:waveSpread 1.4s ease-out infinite;
+      opacity:1;
+    }
+    .audio-box.recording .audio-btn .wave.w2{animation-delay:.35s}
+    .audio-box.recording .audio-btn .wave.w3{animation-delay:.7s}
+    @keyframes waveSpread{
+      0%{transform:scale(.86);opacity:.72}
+      100%{transform:scale(1.45);opacity:0}
+    }
+    @keyframes recordPulse{
+      0%{box-shadow:0 0 0 0 rgba(255,77,103,.38)}
+      70%{box-shadow:0 0 0 8px rgba(255,77,103,0)}
+      100%{box-shadow:0 0 0 0 rgba(255,77,103,0)}
+    }
+    .hero::after{
+      content:"";position:absolute;inset:0;
+      background:radial-gradient(circle at top right, rgba(255,255,255,.22), transparent 24%),radial-gradient(circle at bottom left, rgba(255,255,255,.10), transparent 28%);
+      pointer-events:none
+    }
+    .btn{
+      border:none;border-radius:18px;height:48px;width:100%;font-size:15px;font-weight:600;
+      cursor:pointer;transition:.2s ease
+    }
+    .btn:active{transform:scale(.985)}
+    .btn-primary{color:#fff;background:linear-gradient(90deg,#173b78,#2457d6,#4da2ff);box-shadow:0 14px 30px rgba(36,87,214,.28)}
+    .btn-secondary{background:#fff;border:1px solid #d8e4f8;color:#2457d6}
+    .btn-mint{background:linear-gradient(90deg,#2457d6,#4da2ff,#a7f3d0);color:#fff}
+    .btn[disabled]{opacity:.42;box-shadow:none;cursor:not-allowed}
+    .step-counter{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#8fa0b5}
+    .step-bar{height:8px;background:rgba(255,255,255,.82);border-radius:999px;overflow:hidden;border:1px solid rgba(220,232,248,.8);margin-top:10px}
+    .step-bar>div{height:100%;background:linear-gradient(90deg,#173b78,#2457d6,#4da2ff);border-radius:999px}
+    .toggle-row{
+      display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+      padding:12px 0;border-bottom:1px solid #e8eef9
+    }
+    .toggle-row:last-child{border-bottom:none;padding-bottom:0}
+    .switch{
+      width:46px;height:28px;border-radius:999px;background:#d9e6f7;position:relative;flex-shrink:0;
+      transition:.2s ease;border:none;cursor:pointer
+    }
+    .switch.on{background:linear-gradient(90deg,#173b78,#2457d6,#4da2ff)}
+    .switch::after{
+      content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:999px;background:#fff;
+      box-shadow:0 4px 10px rgba(15,35,65,.14);transition:.2s ease
+    }
+    .switch.on::after{left:21px}
+    .option-stack{display:flex;flex-direction:column;gap:10px}
+    .option{
+      border:none;border-radius:22px;padding:15px 16px;text-align:left;cursor:pointer;
+      background:#f8fbff;border:1px solid #dbe7f7;color:#1f2e43;transition:.2s ease
+    }
+    .option.active{
+      background:linear-gradient(90deg,#173b78,#2457d6,#4da2ff);
+      color:#fff;border-color:transparent;box-shadow:0 10px 24px rgba(15,35,65,.16)
+    }
+    .option .hint{display:block;font-size:12px;line-height:1.55;margin-top:5px;color:#7a8aa0}
+    .option.active .hint{color:rgba(255,255,255,.80)}
+    .tag{
+      display:inline-flex;align-items:center;padding:7px 11px;border-radius:999px;font-size:12px;
+      border:1px solid rgba(77,162,255,.14);background:rgba(77,162,255,.08);color:var(--primary);margin-right:8px;margin-top:8px
+    }
+    .tag.mint{background:rgba(167,243,208,.16);border-color:rgba(167,243,208,.24);color:#0f766e}
+    .audio-box{
+      padding:14px 16px;border-radius:20px;border:1px dashed #c9d8f8;background:#f7fbff;
+      display:flex;justify-content:space-between;align-items:center;gap:12px
+    }
+    .audio-btn{
+      width:54px;height:54px;border-radius:999px;background:linear-gradient(135deg,#173b78,#2457d6,#4da2ff);
+      color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 12px 24px rgba(36,87,214,.28)
+    }
+    .wave{display:flex;align-items:flex-end;gap:4px;height:26px;margin-top:10px}
+    .wave span{display:block;width:4px;background:#69b8ff;border-radius:999px;animation:wave 1.2s ease-in-out infinite}
+    .wave.dark span{background:rgba(255,255,255,.82)}
+    .wave span:nth-child(1){height:9px;animation-delay:0s}.wave span:nth-child(2){height:17px;animation-delay:.06s}.wave span:nth-child(3){height:11px;animation-delay:.12s}.wave span:nth-child(4){height:23px;animation-delay:.18s}.wave span:nth-child(5){height:14px;animation-delay:.24s}.wave span:nth-child(6){height:8px;animation-delay:.30s}.wave span:nth-child(7){height:20px;animation-delay:.36s}.wave span:nth-child(8){height:15px;animation-delay:.42s}
+    @keyframes wave{0%,100%{transform:scaleY(.82)}50%{transform:scaleY(1.12)}}
+    .slot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+    .slot{
+      padding:13px;border-radius:20px;border:1px solid #dce8f8;background:#fff;text-align:center
+    }
+    .slot.locked{border-style:dashed;background:#f7f9fc;color:#9aa4b4}
+    .slot-title{font-size:12px;color:#66758b}
+    .slot-icon{margin-top:10px;font-size:15px}
+    .chat-list{display:flex;flex-direction:column;gap:10px}
+    .bubble{max-width:82%;padding:12px 14px;border-radius:18px;font-size:14px;line-height:1.6}
+    .left{align-self:flex-start;background:#f2f5fb;color:#526073;border-bottom-left-radius:8px}
+    .right{align-self:flex-end;background:#2457d6;color:#fff;border-bottom-right-radius:8px}
+    .voice-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#eff6ff;color:#2457d6;font-size:12px;margin-top:10px}
+    .face-wrap{display:flex;align-items:center;justify-content:center;margin:6px 0 8px}
+    .face{
+      width:160px;height:160px;border-radius:999px;position:relative;overflow:hidden;
+      background:radial-gradient(circle at 50% 36%, #ffe8d5 0 18%, #f3c8a8 18% 35%, #d8b6ff 36%, #a2acf9 56%, #e9edff 100%);
+      border:4px solid #eef4ff;box-shadow:0 18px 34px rgba(95,105,216,.14)
+    }
+    .face::after{
+      content:"";position:absolute;inset:0;background:rgba(255,255,255,.28);backdrop-filter:blur(var(--blur,18px));transition:.4s ease
+    }
+    .face-label{
+      position:absolute;bottom:10px;left:50%;transform:translateX(-50%);
+      padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.9);font-size:12px;color:#5e66d0;border:1px solid #e1e8ff;z-index:2
+    }
+    .bar{height:12px;border-radius:999px;background:#edf2fb;overflow:hidden;margin:12px 0 8px}
+    .bar>div{height:100%;background:linear-gradient(90deg,#173b78,#2457d6,#4da2ff);border-radius:999px;transition:width .5s ease}
+    .metric-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .metric{padding:14px;border-radius:20px;background:#fff;border:1px solid #dbe7f7}
+    .metric strong{display:block;font-size:18px;margin-top:6px}
+    
+    .card,.hero,.option,.audio-box,.slot,.metric,.topbar,.bubble{
+      word-break:break-word;
+      overflow-wrap:anywhere;
+    }
+    .option .hint{display:block;margin-top:4px;font-size:11px;line-height:1.45}
+    .step-counter{font-size:12px}
+    @media (max-width: 430px){
+      .screen{padding:16px 16px calc(110px + env(safe-area-inset-bottom))}
+      .question{font-size:22px}
+      h2{font-size:22px}
+      .grid-2{gap:10px}
+      .card{padding:13px}
+      .hero{padding:16px}
+    }
+
+    .bottom-nav{
+      position:absolute;left:0;right:0;bottom:0;padding:12px 12px calc(14px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.92);
+      background:rgba(255,255,255,.82);backdrop-filter:blur(18px);display:grid;grid-template-columns:repeat(5,1fr);gap:8px;z-index:25
+    }
+    .tab-btn{
+      border:none;border-radius:18px;padding:10px 6px;background:transparent;color:#6e7d92;font-size:11px;
+      display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer
+    }
+    .tab-btn.active{background:linear-gradient(90deg,#173b78,#2457d6,#4da2ff);color:#fff;box-shadow:0 10px 24px rgba(15,35,65,.15)}
+    .tab-icon{font-size:15px}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:2px}
+    .icon-btn{
+      width:38px;height:38px;border-radius:999px;background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.9);
+      display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(15,35,65,.08);font-size:14px;color:#52627a
+    }
+    .search{
+      display:flex;align-items:center;gap:10px;padding:13px 14px;border-radius:20px;background:rgba(255,255,255,.84);
+      border:1px solid rgba(255,255,255,.92);box-shadow:0 10px 24px rgba(15,35,65,.06);font-size:14px;color:#8c9ab0
+    }
+    .mini-stack{display:flex;flex-direction:column;gap:10px}
+    .micro{
+      padding:12px 14px;border-radius:18px;background:#fff;border:1px solid #dbe7f7;font-size:13px;line-height:1.6;color:#55687f
+    }
+
+    .opening-screen{
+      position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      min-height:100%;text-align:center;padding:30px 18px 118px;overflow:hidden;
+      background:
+        radial-gradient(circle at 50% 28%, rgba(255,255,255,.92) 0 12%, rgba(255,255,255,0) 40%),
+        linear-gradient(180deg,#f8fbff 0%, #f1f6ff 38%, #eef4ff 100%);
+    }
+    .opening-bg{
+      position:absolute;inset:0;pointer-events:none;overflow:hidden;
+      background:
+        radial-gradient(circle at 20% 18%, rgba(77,162,255,.10) 0, rgba(77,162,255,0) 28%),
+        radial-gradient(circle at 80% 70%, rgba(36,87,214,.10) 0, rgba(36,87,214,0) 30%);
+    }
+    .opening-aurora,
+    .opening-aurora::before,
+    .opening-aurora::after{
+      content:'';position:absolute;border-radius:999px;filter:blur(12px);opacity:.78;
+      animation:auroraFloat 11s ease-in-out infinite;
+    }
+    .opening-aurora{
+      width:220px;height:220px;left:50%;top:18%;transform:translateX(-50%);
+      background:radial-gradient(circle, rgba(114,181,255,.34) 0%, rgba(114,181,255,.12) 42%, rgba(114,181,255,0) 70%);
+    }
+    .opening-aurora::before{
+      width:170px;height:170px;left:-105px;top:120px;
+      background:radial-gradient(circle, rgba(23,59,120,.12) 0%, rgba(23,59,120,0) 72%);
+      animation-duration:13s;animation-delay:-3s;
+    }
+    .opening-aurora::after{
+      width:180px;height:180px;right:-108px;top:86px;
+      background:radial-gradient(circle, rgba(77,162,255,.18) 0%, rgba(77,162,255,0) 70%);
+      animation-duration:12s;animation-delay:-5s;
+    }
+    .opening-particles{position:absolute;inset:0;pointer-events:none}
+    .opening-particles span{
+      position:absolute;width:8px;height:8px;border-radius:999px;
+      background:linear-gradient(180deg, rgba(255,255,255,.95), rgba(77,162,255,.28));
+      box-shadow:0 0 18px rgba(77,162,255,.28);
+      animation:particleRise linear infinite;
+      opacity:.65;
+    }
+    .opening-particles span:nth-child(1){left:18%;bottom:18%;animation-duration:8.5s;animation-delay:-1s}
+    .opening-particles span:nth-child(2){left:32%;bottom:10%;animation-duration:7.5s;animation-delay:-3.5s;width:6px;height:6px}
+    .opening-particles span:nth-child(3){left:48%;bottom:20%;animation-duration:9.2s;animation-delay:-5s;width:10px;height:10px}
+    .opening-particles span:nth-child(4){left:64%;bottom:12%;animation-duration:8s;animation-delay:-2s;width:7px;height:7px}
+    .opening-particles span:nth-child(5){left:80%;bottom:18%;animation-duration:9.5s;animation-delay:-6s;width:6px;height:6px}
+    .opening-copy{
+      position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;
+      animation:openingLift .95s cubic-bezier(.2,.8,.2,1) both;
+    }
+    .opening-symbol{
+      position:relative;width:132px;height:132px;border-radius:999px;margin-bottom:10px;
+      background:radial-gradient(circle at 50% 50%, rgba(255,255,255,.98) 0 18%, rgba(255,255,255,.18) 42%, rgba(255,255,255,0) 72%);
+      display:flex;align-items:center;justify-content:center;
+    }
+    .opening-symbol::before{
+      content:'';position:absolute;inset:24px;border-radius:999px;
+      background:conic-gradient(from 180deg, rgba(23,59,120,.14), rgba(77,162,255,.45), rgba(23,59,120,.14));
+      -webkit-mask:radial-gradient(circle at center, transparent 42%, #000 43%);
+      mask:radial-gradient(circle at center, transparent 42%, #000 43%);
+      animation:spinSlow 12s linear infinite;
+    }
+    .opening-symbol::after{
+      content:'';position:absolute;inset:36px;border-radius:999px;
+      background:radial-gradient(circle, rgba(77,162,255,.28) 0%, rgba(77,162,255,.12) 45%, rgba(77,162,255,0) 72%);
+      animation:pulseGlow 3.2s ease-in-out infinite;
+    }
+    .opening-core{
+      position:relative;z-index:1;width:18px;height:18px;border-radius:999px;
+      background:linear-gradient(180deg,#dff0ff,#6db5ff);
+      box-shadow:0 0 24px rgba(77,162,255,.55), 0 0 64px rgba(77,162,255,.22);
+      animation:coreBeat 3s ease-in-out infinite;
+    }
+    .opening-mark{font-size:13px;letter-spacing:.34em;color:#9ba9bb;text-transform:uppercase;margin-top:10px}
+    .opening-title{
+      font-size:48px;line-height:1.12;letter-spacing:-.06em;font-weight:700;color:#10233f;margin-top:18px;
+      text-shadow:0 12px 34px rgba(16,35,63,.08);
+    }
+    .opening-sub{font-size:15px;line-height:1.85;color:#71849b;margin-top:14px;max-width:240px}
+    .opening-line{
+      width:88px;height:1px;background:linear-gradient(90deg, rgba(77,162,255,0), rgba(77,162,255,.75), rgba(77,162,255,0));
+      margin:18px auto 0;animation:lineBreath 3.6s ease-in-out infinite;
+    }
+    .opening-enter{
+      position:absolute;left:18px;right:18px;bottom:28px;z-index:3;
+      animation:buttonRise 1.2s cubic-bezier(.2,.8,.2,1) .35s both;
+    }
+    .opening-hint{
+      position:absolute;left:50%;bottom:92px;transform:translateX(-50%);
+      font-size:12px;color:#8ea0b8;letter-spacing:.04em;z-index:2;
+      display:flex;align-items:center;gap:8px;animation:hintBreath 2.4s ease-in-out infinite;
+    }
+    .opening-hint::before{
+      content:'';width:18px;height:18px;border-radius:999px;border:1px solid rgba(77,162,255,.34);
+      box-shadow:inset 0 0 0 4px rgba(77,162,255,.10);
+    }
+    @keyframes auroraFloat{
+      0%,100%{transform:translateX(-50%) translateY(0) scale(1)}
+      50%{transform:translateX(-50%) translateY(-12px) scale(1.06)}
+    }
+    @keyframes particleRise{
+      0%{transform:translateY(0) scale(.85);opacity:0}
+      12%{opacity:.58}
+      86%{opacity:.42}
+      100%{transform:translateY(-440px) scale(1.35);opacity:0}
+    }
+    @keyframes openingLift{
+      0%{opacity:0;transform:translateY(16px) scale(.98)}
+      100%{opacity:1;transform:translateY(0) scale(1)}
+    }
+    @keyframes spinSlow{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+    @keyframes pulseGlow{
+      0%,100%{transform:scale(.94);opacity:.65}
+      50%{transform:scale(1.1);opacity:1}
+    }
+    @keyframes coreBeat{
+      0%,100%{transform:scale(.9)}
+      42%{transform:scale(1.18)}
+      58%{transform:scale(1)}
+    }
+    @keyframes lineBreath{
+      0%,100%{opacity:.45;transform:scaleX(.88)}
+      50%{opacity:1;transform:scaleX(1.08)}
+    }
+    @keyframes buttonRise{
+      0%{opacity:0;transform:translateY(18px)}
+      100%{opacity:1;transform:translateY(0)}
+    }
+    @keyframes hintBreath{
+      0%,100%{opacity:.55;transform:translateX(-50%) translateY(0)}
+      50%{opacity:1;transform:translateX(-50%) translateY(-3px)}
+    }
+    .modal-shell{position:relative;min-height:100%;display:flex;flex-direction:column}
+    .modal-dim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,22,42,.08),rgba(10,22,42,.16));border-radius:28px;pointer-events:none}
+    .modal-wrap{position:relative;z-index:2;display:flex;flex:1;align-items:center;justify-content:center;padding:10px 0 28px}
+    .modal-card{width:100%;max-width:320px;background:rgba(255,255,255,.96);border:1px solid #dbe7f7;border-radius:28px;padding:22px 18px;box-shadow:0 26px 70px rgba(15,23,42,.18);backdrop-filter:blur(16px);text-align:left}
+
+    @media (max-width:420px){
+      .opening-title{font-size:44px}
+      .opening-symbol{width:118px;height:118px}
+      .opening-sub{max-width:220px}
+    }
+    @media (max-width:420px){
+      .screen{height:calc(100dvh - 96px); padding-bottom:calc(132px + env(safe-area-inset-bottom))}
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="brand">心位 · HeartPlace</div>
+    <div class="screen fade" id="app"></div>
+    <div class="bottom-nav" id="bottomNav" style="display:none"></div>
+  </div>
+
+  <script>
+    const app = document.getElementById('app');
+    const bottomNav = document.getElementById('bottomNav');
+    const BRAND = {
+      cn: '心位',
+      en: 'HeartPlace',
+      sloganCn: '为心寻一处',
+      closingCn: '把位置，留给真正对的人。',
+      openingSubCn: '慢一点，遇见更真。'
+    };
+
+    const socialPlatforms = [
+      { id: 'wechat', title: '聊天节奏', hint: '理解你的节奏', icon: '💬' },
+      { id: 'instagram', title: 'Instagram', hint: '补充社交风格', icon: '📷' },
+      { id: 'music', title: '音乐偏好', hint: '补充情绪线索', icon: '🎧' },
+      { id: 'calendar', title: '作息片段', hint: '判断交流时段', icon: '🗓️' },
+    ];
+
+    const vibeQuestions = [
+      {
+        key: 'entry',
+        title: '刚认识一个人时，你更习惯怎么开始？',
+        subtitle: '先看你的进入方式。',
+        options: [
+          { id: 'text', label: '先文字，再到语音', hint: '更自然进入状态', tag: '文字优先' },
+          { id: 'voice', label: '先听声音，更容易有感觉', hint: '更在意真实感', tag: '声音敏感' },
+          { id: 'mixed', label: '看状态，文字语音都可以', hint: '按状态切换', tag: '方式灵活' },
+        ]
+      },
+      {
+        key: 'pace',
+        title: '怎样的回应，会让你觉得被认真对待？',
+        subtitle: '你喜欢怎样的回应节奏？',
+        options: [
+          { id: 'slow', label: '不必快，但要稳定有内容', hint: '慢一点也可以', tag: '稳定慢热' },
+          { id: 'steady', label: '有来有回，不忽冷忽热', hint: '稳定更安心', tag: '持续反馈' },
+          { id: 'fast', label: '有感觉时，想更快靠近', hint: '有感觉就推进', tag: '直觉推进' },
+        ]
+      },
+      {
+        key: 'intent',
+        title: '现在的你，更想进入怎样的关系？',
+        subtitle: '你的选择会影响回声类型。',
+        options: [
+          { id: 'serious', label: '认真认识一个人', hint: '偏长期', tag: '长期导向' },
+          { id: 'deep', label: '先找到聊得来的人', hint: '先聊得来', tag: '深聊优先' },
+          { id: 'explore', label: '先感受，再决定', hint: '保留弹性', tag: '保留弹性' },
+        ]
+      },
+    ];
+
+    const tabs = [
+      { key: 'home', label: '首页', icon: '✨' },
+      { key: 'window', label: '窗口', icon: '🪟' },
+      { key: 'chat', label: '深聊', icon: '💬' },
+      { key: 'progress', label: '进展', icon: '📈' },
+      { key: 'profile', label: '我的', icon: '👤' },
+    ];
+
+    const state = {
+      phase: 'intro',
+      focus: 'tabs',
+      tab: 'home',
+      vibeStep: 0,
+      linkedPlatforms: [],
+      privacy: {
+        explainOnly: false,
+        hideRawData: false,
+        deleteAnytime: false,
+      },
+      vibe: {
+        entry: null,
+        pace: null,
+        intent: null,
+      },
+      isRecording: false,
+      slotsUsed: 0,
+      unlockProgress: 18,
+      unlockedAll: false,
+      trustScore: 26,
+      chatMoments: 0,
+      firstDateReady: false,
+    };
+
+    function cls(...list){ return list.filter(Boolean).join(' '); }
+    function setStatus(text){ /* top status removed for cleaner full-page view */ }
+
+    function button(text, className, onClick){
+      const btn = document.createElement('button');
+      btn.className = cls('btn', className);
+      btn.textContent = text;
+      if(onClick) btn.addEventListener('click', onClick);
+      return btn;
+    }
+
+    function stepHeader(step, total, title, subtitle){
+      return `
+        <div>
+          <div class="step-counter"><span>夜晚到清晨</span><span>${step}/${total}</span></div>
+          <div class="step-bar"><div style="width:${(step/total)*100}%"></div></div>
+          <h2 style="margin-top:14px">${title}</h2>
+          <p class="body" style="margin-top:8px">${subtitle}</p>
+        </div>
+      `;
+    }
+
+    function hero(title, subtitle, body = '', variant = ''){
+      return `
+        <div class="card hero ${variant}">
+          <div class="eyebrow">${title}</div>
+          <h3 style="margin-top:10px;color:white">${subtitle}</h3>
+          ${body ? `<div class="body" style="margin-top:12px;color:rgba(255,255,255,.86)">${body}</div>` : ''}
+        </div>
+      `;
+    }
+
+    function wave(dark = false){
+      return `<div class="wave ${dark ? 'dark' : ''}"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>`;
+    }
+
+    function tagList(list, tone = 'light'){
+      return list.map(item => `<span class="tag ${tone === 'mint' ? 'mint' : ''}">${item}</span>`).join('');
+    }
+
+    function getChoice(questionKey){
+      const question = vibeQuestions.find(item => item.key === questionKey);
+      return question.options.find(item => item.id === state.vibe[questionKey]);
+    }
+
+    function buildProfile(){
+      const entry = getChoice('entry');
+      const pace = getChoice('pace');
+      const intent = getChoice('intent');
+      const chosen = [entry, pace, intent].filter(Boolean);
+      const tags = chosen.length > 0 ? chosen.map(item => item.tag) : ['等待选择', '镜像生成中'];
+      const sourcePart = state.linkedPlatforms.length > 0
+        ? `另有 ${state.linkedPlatforms.length} 个生活线索参与整理，只生成偏好摘要。`
+        : '当前画像主要来自你的回答，还没有接入额外线索。';
+      const parts = [];
+      if(entry) parts.push(`你更适合从${entry.label}进入`);
+      if(pace) parts.push(`也更在意${pace.label}的交流节奏`);
+      if(intent) parts.push(`并希望慢慢靠近${intent.label}`);
+      const summary = chosen.length > 0
+        ? `${parts.join('，')}。${sourcePart}`
+        : '选择后，镜像会成形。';
+      return {
+        tags,
+        title: chosen.length > 0 ? chosen.map(item => item.label).join(' · ') : '镜像生成中',
+        summary
+      };
+    }
+
+    function slotGrid(){
+      let html = '<div class="slot-grid">';
+      for(let i=1;i<=3;i++){
+        const isUsed = i <= state.slotsUsed;
+        html += `
+          <div class="slot ${isUsed ? 'locked' : ''}">
+            <div class="slot-title">位置 ${i}</div>
+            <div class="slot-icon">${isUsed ? '💬' : '＋'}</div>
+            <div class="tiny" style="margin-top:8px">${isUsed ? '占用中' : '空位'}</div>
+          </div>`;
+      }
+      html += '</div>';
+      return html;
+    }
+
+    function topbar(title, subtitle){
+      return `
+        <div class="topbar">
+          <div>
+            <div style="font-size:17px;font-weight:700">${title}</div>
+            <div class="tiny" style="margin-top:4px">${subtitle}</div>
+          </div>
+          <div class="row" style="gap:8px">
+            <div class="icon-btn">🔎</div>
+            <div class="icon-btn">☰</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderNav(){
+      const visible = state.phase === 'app' && state.focus === 'tabs';
+      bottomNav.style.display = visible ? 'grid' : 'none';
+      if(!visible) return;
+      bottomNav.innerHTML = tabs.map(item => `
+        <button class="tab-btn ${state.tab === item.key ? 'active' : ''}" data-tab="${item.key}">
+          <span class="tab-icon">${item.icon}</span>
+          <span>${item.label}</span>
+        </button>
+      `).join('');
+      bottomNav.querySelectorAll('[data-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.tab = btn.dataset.tab;
+          render();
+        });
+      });
+    }
+
+    function render(){
+      app.classList.remove('fade'); void app.offsetWidth; app.classList.add('fade');
+      app.innerHTML = '';
+      if(state.phase !== 'app') renderOnboarding();
+      else renderApp();
+      renderNav();
+    }
+
+    function renderOnboarding(){
+      if(state.phase === 'intro') return renderIntro();
+      if(state.phase === 'consent') return renderConsent();
+      if(state.phase === 'vibe') return renderVibeStep();
+      if(state.phase === 'social') return renderSocial();
+      if(state.phase === 'question') return renderQuestion();
+      if(state.phase === 'echo') return renderEchoSent();
+    }
+
+    function renderIntro(){
+      setStatus('屏幕亮起');
+      app.innerHTML = `
+        <div class="opening-screen">
+          <div class="opening-bg"></div>
+          <div class="opening-aurora"></div>
+          <div class="opening-particles">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="opening-copy">
+            <div class="opening-symbol"><div class="opening-core"></div></div>
+            <div class="opening-mark">${BRAND.en}</div>
+            <div class="opening-title">${BRAND.sloganCn}</div>
+            <div class="opening-line"></div>
+            <div class="opening-sub">${BRAND.openingSubCn}</div>
+          </div>
+          <div class="opening-hint">轻触进入</div>
+          <div class="opening-enter"></div>
+        </div>
+      `;
+      const enterWrap = app.querySelector('.opening-enter');
+      enterWrap.appendChild(button('进入', 'btn-primary', () => { state.phase = 'consent'; render(); }));
+    }
+
+    function renderConsent(){
+      setStatus('夜晚');
+      app.innerHTML = stepHeader(1,7,'先确认边界','权限都可稍后再开。');
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="toggle-row">
+          <div>
+            <div style="font-size:14px;font-weight:700">仅生成摘要</div>
+            <div class="body" style="margin-top:6px">只保留偏好摘要。</div>
+          </div>
+          <button class="switch ${state.privacy.explainOnly ? 'on' : ''}" data-toggle="explainOnly"></button>
+        </div>
+        <div class="toggle-row">
+          <div>
+            <div style="font-size:14px;font-weight:700">隐藏原内容</div>
+            <div class="body" style="margin-top:6px">不会原样展示内容。</div>
+          </div>
+          <button class="switch ${state.privacy.hideRawData ? 'on' : ''}" data-toggle="hideRawData"></button>
+        </div>
+        <div class="toggle-row">
+          <div>
+            <div style="font-size:14px;font-weight:700">可随时断开授权</div>
+            <div class="body" style="margin-top:6px">你可以之后在“我的”里逐项关闭任何来源。</div>
+          </div>
+          <button class="switch ${state.privacy.deleteAnytime ? 'on' : ''}" data-toggle="deleteAnytime"></button>
+        </div>
+      `;
+      app.appendChild(card);
+      const note = document.createElement('div');
+      note.className = 'card soft';
+      note.innerHTML = `<div style="font-size:14px;font-weight:700">默认全关，也能继续</div><div class="body" style="margin-top:8px">你不需要先授权任何东西，系统也可以先从你的回答生成初始镜像。</div>`;
+      app.appendChild(note);
+      app.appendChild(document.createElement('div')).className = 'spacer';
+      const row = document.createElement('div');
+      row.className = 'grid-2';
+      row.appendChild(button('返回', 'btn-secondary', () => { state.phase = 'intro'; render(); }));
+      row.appendChild(button('继续', 'btn-primary', () => { state.phase = 'vibe'; state.vibeStep = 0; render(); }));
+      app.appendChild(row);
+      app.querySelectorAll('[data-toggle]').forEach(item => {
+        item.addEventListener('click', () => {
+          const key = item.dataset.toggle;
+          state.privacy[key] = !state.privacy[key];
+          render();
+        });
+      });
+    }
+
+    function renderVibeStep(){
+      setStatus('夜晚');
+      const q = vibeQuestions[state.vibeStep];
+      const profile = buildProfile();
+      app.innerHTML = stepHeader(2 + state.vibeStep,7,'AI 正在生成镜像','三题，看见你的节奏。');
+      app.innerHTML += `
+        <div class="card">
+          <div class="eyebrow">Mirror Question ${state.vibeStep + 1}</div>
+          <div class="question" style="margin-top:10px">${q.title}</div>
+          <div class="body" style="margin-top:10px">${q.subtitle}</div>
+        </div>
+      `;
+      const selectedValue = state.vibe[q.key];
+      const options = document.createElement('div');
+      options.className = 'option-stack';
+      options.innerHTML = q.options.map(option => `
+        <button class="option ${selectedValue === option.id ? 'active' : ''}" data-key="${q.key}" data-value="${option.id}">
+          <span style="font-size:14px;font-weight:700">${option.label}</span>
+          <span class="hint">${option.hint}</span>
+        </button>
+      `).join('');
+      app.appendChild(options);
+      const preview = document.createElement('div');
+      preview.className = 'card soft';
+      preview.innerHTML = `
+        <div style="font-size:14px;font-weight:700">${selectedValue ? '当前镜像' : '请选择一个答案'}</div>
+        <div style="margin-top:8px">${tagList(profile.tags,'mint')}</div>
+        <div class="tiny" style="margin-top:8px">${profile.summary}</div>
+      `;
+      app.appendChild(preview);
+      app.appendChild(document.createElement('div')).className = 'spacer';
+      const row = document.createElement('div');
+      row.className = 'grid-2';
+      row.appendChild(button('返回', 'btn-secondary', () => {
+        if(state.vibeStep === 0){ state.phase = 'consent'; }
+        else { state.vibeStep -= 1; }
+        render();
+      }));
+      const nextBtn = button(state.vibeStep === vibeQuestions.length - 1 ? '继续' : '下一题', 'btn-primary', () => {
+        if(!state.vibe[q.key]) return;
+        if(state.vibeStep === vibeQuestions.length - 1){ state.phase = 'social'; }
+        else { state.vibeStep += 1; }
+        render();
+      });
+      if(!state.vibe[q.key]) nextBtn.disabled = true;
+      row.appendChild(nextBtn);
+      app.appendChild(row);
+      app.querySelectorAll('.option').forEach(el => el.addEventListener('click', () => {
+        state.vibe[el.dataset.key] = el.dataset.value;
+        render();
+      }));
+    }
+
+    function renderSocial(){
+      setStatus('夜晚');
+      const profile = buildProfile();
+      app.innerHTML = stepHeader(5,7,'可选：补充生活线索','依然默认不连接，你可以完全跳过。');
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="mini-stack">
+          ${socialPlatforms.map(item => {
+            const active = state.linkedPlatforms.includes(item.id);
+            return `
+              <button class="option ${active ? 'active' : ''}" data-id="${item.id}">
+                <span style="display:flex;align-items:center;gap:10px">
+                  <span style="font-size:18px">${item.icon}</span>
+                  <span style="font-size:14px;font-weight:700">${item.title}</span>
+                </span>
+                <span class="hint">${item.hint}</span>
+              </button>`;
+          }).join('')}
+        </div>
+      `;
+      app.appendChild(card);
+      const summary = document.createElement('div');
+      summary.className = 'card soft';
+      summary.innerHTML = `<div style="font-size:14px;font-weight:700">当前镜像摘要</div><div style="margin-top:8px">${tagList(profile.tags,'mint')}</div><div class="tiny" style="margin-top:8px">已连接 ${state.linkedPlatforms.length} 个来源。没有连接也可以继续。</div>`;
+      app.appendChild(summary);
+      app.appendChild(document.createElement('div')).className = 'spacer';
+      const row = document.createElement('div');
+      row.className = 'grid-2';
+      row.appendChild(button('返回', 'btn-secondary', () => { state.phase = 'vibe'; state.vibeStep = vibeQuestions.length - 1; render(); }));
+      row.appendChild(button('继续', 'btn-primary', () => { state.phase = 'question'; render(); }));
+      app.appendChild(row);
+      app.querySelectorAll('[data-id]').forEach(el => el.addEventListener('click', () => {
+        const id = el.dataset.id;
+        if(state.linkedPlatforms.includes(id)) state.linkedPlatforms = state.linkedPlatforms.filter(x => x !== id);
+        else state.linkedPlatforms.push(id);
+        render();
+      }));
+    }
+
+    function renderQuestion(){
+      setStatus('夜晚');
+      app.innerHTML = stepHeader(6,7,'今晚的问题','只答一题就够。');
+      app.innerHTML += hero('Tonight Question','最近一次让你突然觉得“我很想被理解”的时刻，是什么？','比自我介绍更容易听见真话。','warm');
+      const record = document.createElement('div');
+      record.className = 'card';
+      record.innerHTML = `
+        <div class="audio-box" id="audioBox">
+          <div class="audio-meta">
+            <div class="record-dot"></div>
+            <div class="audio-status">
+              <div style="font-size:14px;font-weight:700">${state.isRecording ? '已录好' : '按住录音'}</div>
+              <div class="tiny" id="recordHint" style="margin-top:4px">${state.isRecording ? '已录好，松手后的内容可以直接发送。' : '按住开始录音，松开结束。建议 20–40 秒。'}</div>
+            </div>
+          </div>
+          <button id="recordBtn" class="audio-btn" aria-label="按住录音">
+            <span class="wave"></span>
+            <span class="wave w2"></span>
+            <span class="wave w3"></span>
+            <span class="mic-icon">${state.isRecording ? '✓' : '🎙️'}</span>
+          </button>
+        </div>
+      `;
+      app.appendChild(record);
+      const tip = document.createElement('div');
+      tip.className = 'card soft';
+      tip.innerHTML = `<div style="font-size:14px;font-weight:700">明早会发生什么</div><div class="body" style="margin-top:8px">系统不会立刻给你很多人，而是只给你一段和这道题真正形成共鸣的晨间回声。</div>`;
+      app.appendChild(tip);
+      app.appendChild(document.createElement('div')).className = 'spacer';
+      const row = document.createElement('div');
+      row.className = 'grid-2';
+      row.appendChild(button('返回', 'btn-secondary', () => { state.phase = 'social'; state.isRecording = false; render(); }));
+      const sendBtn = button('发送回答', 'btn-primary', () => { state.phase = 'echo'; render(); });
+      if(!state.isRecording) sendBtn.disabled = true;
+      row.appendChild(sendBtn);
+      app.appendChild(row);
+
+      if (state.isRecording) return;
+
+      const audioBox = record.querySelector('#audioBox');
+      const recordBtn = record.querySelector('#recordBtn');
+      const recordHint = record.querySelector('#recordHint');
+      const micIcon = record.querySelector('.mic-icon');
+      let holding = false;
+
+      const startHold = (e) => {
+        e.preventDefault();
+        if (holding) return;
+        holding = true;
+        audioBox.classList.add('recording');
+        recordHint.textContent = '正在录音… 松开后结束。';
+        micIcon.textContent = '●';
+      };
+
+      const endHold = (e) => {
+        if (!holding) return;
+        if (e) e.preventDefault();
+        holding = false;
+        audioBox.classList.remove('recording');
+        state.isRecording = true;
+        render();
+      };
+
+      recordBtn.addEventListener('pointerdown', startHold);
+      recordBtn.addEventListener('pointerup', endHold);
+      recordBtn.addEventListener('pointercancel', endHold);
+      recordBtn.addEventListener('lostpointercapture', endHold);
+      recordBtn.addEventListener('pointerleave', (e) => {
+        if (holding && (e.buttons === 0 || e.pressure === 0)) endHold(e);
+      });
+    }
+
+    function renderEchoSent(){
+      setStatus('录音已发出');
+      app.innerHTML = stepHeader(7,7,'今晚到这里','真正的开始，留到明早。');
+      app.innerHTML += hero('已发送','你的回答已经寄出','今晚不继续推人，也不要求你继续操作。','echo');
+      const info = document.createElement('div');
+      info.className = 'card';
+      info.innerHTML = `<div class="micro">现在最好的体验不是继续刷，而是把等待留在这里。明早打开时，你只会看到一段真正值得先听的回声。</div>`;
+      app.appendChild(info);
+      app.appendChild(document.createElement('div')).className = 'spacer';
+      app.appendChild(button('切到第二天早上', 'btn-primary', () => {
+        state.phase = 'app';
+        state.tab = 'home';
+        state.focus = 'tabs';
+        state.trustScore = 34;
+        state.unlockProgress = 24;
+        render();
+      }));
+    }
+
+    function renderApp(){
+      if(state.focus === 'reply') return renderReply();
+      if(state.focus === 'link') return renderLinkPrompt();
+      if(state.focus === 'connecting') return renderConnecting();
+      if(state.focus === 'ai') return renderAI();
+      if(state.focus === 'date') return renderDatePlan();
+      if(state.tab === 'home') return renderHome();
+      if(state.tab === 'window') return renderWindow();
+      if(state.tab === 'chat') return renderChat();
+      if(state.tab === 'progress') return renderProgress();
+      return renderProfile();
+    }
+
+    function renderHome(){
+      setStatus('清晨');
+      const profile = buildProfile();
+      app.innerHTML = `
+        ${topbar(BRAND.cn, BRAND.sloganCn)}
+        <div class="pill">☀️ 早安，今天只开放 1 段晨间回声</div>
+        <div class="search">✨ 先听见，再决定要不要靠近</div>
+        ${hero('Morning Brief', '你的晨间窗口已经打开', `${tagList(profile.tags)}`, 'ai')}
+      `;
+      const stats = document.createElement('div');
+      stats.className = 'grid-2';
+      stats.innerHTML = `
+        <div class="card">
+          <div style="font-size:16px;font-weight:700">聊天位置</div>
+          <div class="tiny" style="margin-top:4px">今天还能认真开始几段关系</div>
+          ${slotGrid()}
+        </div>
+        <div class="card soft">
+          <div style="font-size:16px;font-weight:700">镜像</div>
+          <div class="body" style="margin-top:8px">先看看系统怎么理解你的进入方式和舒服边界。</div>
+          <div style="margin-top:12px"><button class="btn btn-secondary" id="openAI1">打开镜像</button></div>
+        </div>
+      `;
+      app.appendChild(stats);
+      const rec = document.createElement('div');
+      rec.className = 'card';
+      rec.innerHTML = `
+        <div class="row">
+          <div>
+            <div style="font-size:16px;font-weight:700">今日回声</div>
+            <div class="tiny" style="margin-top:4px">先听完，再决定值不值得占用一个位置。</div>
+          </div>
+          <div style="font-size:15px;color:#2457d6;font-weight:700">91分</div>
+        </div>
+        <div style="margin-top:8px">${tagList(['文字优先','稳定回应','低压力开场'])}</div>
+        <div class="card soft" style="padding:14px;margin-top:12px">
+          <div class="row"><div style="font-size:14px;font-weight:600">🔊 今晨回声</div><div class="tiny">00:37</div></div>
+          ${wave(false)}
+          <div class="tiny" style="margin-top:10px">“我最怕的不是没人回复，而是明明聊着，却总觉得自己没被真的接住。”</div>
+        </div>
+      `;
+      const btnRow = document.createElement('div');
+      btnRow.className = 'grid-2';
+      btnRow.style.marginTop = '12px';
+      btnRow.appendChild(button('查看窗口', 'btn-secondary', () => { state.tab = 'window'; render(); }));
+      btnRow.appendChild(button('听这段回声', 'btn-primary', () => { state.focus = 'reply'; render(); }));
+      rec.appendChild(btnRow);
+      app.appendChild(rec);
+      app.querySelector('#openAI1').addEventListener('click', () => { state.focus = 'ai'; render(); });
+    }
+
+    function renderWindow(){
+      setStatus('清晨');
+      app.innerHTML = `
+        ${topbar('匹配窗口','这里不是无限滑动池，只放今天值得你认真看的一段回声。')}
+        ${hero('Morning Drop','系统推来一段录音','先听见她，再决定要不要走近。','echo')}
+      `;
+      const c1 = document.createElement('div');
+      c1.className = 'card';
+      c1.innerHTML = `
+        <div class="row"><div style="font-size:14px;font-weight:700">🔊 今晨回声</div><div class="tiny">00:37</div></div>
+        ${wave(false)}
+        <div class="body" style="margin-top:12px">“我最怕的不是没人回复，而是明明聊着，却总觉得自己没被真的接住。”</div>
+      `;
+      app.appendChild(c1);
+      const c2 = document.createElement('div');
+      c2.className = 'card soft';
+      c2.innerHTML = `<div style="font-size:15px;font-weight:700">为什么会出现她</div><div style="margin-top:10px">${tagList(['夜晚情绪共鸣','节奏接近','都在意被接住'],'mint')}</div><div class="tiny" style="margin-top:10px">她的回应方式，和你选择的关系节奏匹配度很高。</div>`;
+      app.appendChild(c2);
+      app.appendChild(document.createElement('div')).className = 'spacer';
+      app.appendChild(button('继续查看这段回声', 'btn-primary', () => { state.focus = 'reply'; render(); }));
+    }
+
+    function renderReply(){
+      setStatus('清晨');
+      app.innerHTML = `
+        ${topbar('回声详情','先听见回声，再决定要不要开始。')}
+        ${hero('Luna · 今晨回声','这段关系有了一个很自然的开头', `
+          <div class="row"><div style="font-size:14px;font-weight:600;color:white">🔊 回声片段</div><div class="tiny" style="color:rgba(255,255,255,.74)">00:37</div></div>
+          ${wave(true)}
+          <div class="tiny" style="margin-top:10px;color:rgba(255,255,255,.86)">“我最怕的不是没人回复，而是明明聊着，却总觉得自己没被真的接住。”</div>`, 'echo')}
+      `;
+      const reason = document.createElement('div');
+      reason.className = 'card';
+      reason.innerHTML = `
+        <div style="font-size:15px;font-weight:700">为什么推荐给你</div>
+        <div style="margin-top:10px" class="mini-stack">
+          <div class="micro">她在意“被接住”，而你昨晚回答里最强的情绪线索也是“想被理解”。</div>
+          <div class="micro">你们都更适合从文字进入，再慢慢推进到更深的表达。</div>
+          <div class="micro">这段关系更适合稳定往前，不适合忽冷忽热的开始。</div>
+        </div>
+      `;
+      app.appendChild(reason);
+      app.appendChild(document.createElement('div')).className = 'spacer';
+      const row = document.createElement('div');
+      row.className = 'grid-3';
+      row.appendChild(button('返回', 'btn-secondary', () => { state.focus = 'tabs'; render(); }));
+      row.appendChild(button('看镜像', 'btn-secondary', () => { state.focus = 'ai'; render(); }));
+      row.appendChild(button('开始连接', 'btn-primary', () => { state.focus = 'link'; render(); }));
+      app.appendChild(row);
+    }
+
+    function renderLinkPrompt(){
+      setStatus('清晨');
+      app.innerHTML = `
+        <div class="modal-shell">
+          ${topbar('回声详情','先听见回声，再决定要不要开始。')}
+          <div class="card soft">
+            <div style="font-size:14px;font-weight:700">Luna · 今晨回声</div>
+            <div class="tiny" style="margin-top:8px">她的表达方式、关系节奏和你的镜像较接近。</div>
+            ${slotGrid()}
+          </div>
+          <div class="modal-dim"></div>
+          <div class="modal-wrap">
+            <div class="modal-card">
+              <div style="font-size:17px;font-weight:700;line-height:1.6">你只有 3 个聊天空位，要消耗 1 个发起连接吗？</div>
+              <div class="body" style="margin-top:10px">发起之后，这段关系会进入深聊，当前位置也会被占用。</div>
+              <div class="card soft" style="margin-top:14px;padding:14px">
+                <div style="font-size:13px;font-weight:700">推荐的第一句</div>
+                <div class="tiny" style="margin-top:8px">“你那句‘没被真的接住’我很有感觉，我也很在意这种瞬间。”</div>
+              </div>
+              <div class="grid-2" style="margin-top:16px">
+                <button class="btn btn-secondary" id="cancelLink">暂不连接</button>
+                <button class="btn btn-primary" id="confirmLink">确认发起</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      app.querySelector('#cancelLink').addEventListener('click', () => { state.focus = 'reply'; render(); });
+      app.querySelector('#confirmLink').addEventListener('click', () => { state.slotsUsed = 1; state.focus = 'connecting'; render(); });
+    }
+
+    function renderConnecting(){
+      setStatus('连接中');
+      app.innerHTML = `
+        ${topbar('连接中','你们会先从回应开始。')}
+        ${hero('已建立连接','她已经出现在你的深聊里','先听见彼此，再慢慢看见彼此。','echo')}
+        <div class="card soft center">
+          <div style="font-size:52px">🔗</div>
+          <div style="margin-top:10px;font-size:16px;font-weight:700">已连接</div>
+          <div class="body" style="margin-top:8px">下一步进入深聊。关系会随着真实往返一点点推进，而不是一下子把所有信息摊开。</div>
+        </div>
+        <div class="spacer"></div>
+      `;
+      app.appendChild(button('进入深聊', 'btn-primary', () => { state.focus = 'tabs'; state.tab = 'chat'; render(); }));
+    }
+
+    function renderChat(){
+      setStatus('聊天进行中');
+      const stages = [
+        {
+          messages: [`<div class="bubble left">你那句“没被真的接住”，我一下就懂了。</div>`, `<div class="bubble right">我其实很少第一次就说这种话，但今天刚好想说。</div>`],
+          label: '现在最适合先回一句真话',
+          action: '发送第一句',
+          nextProgress: 56,
+          nextTrust: 54,
+          nextStage: 1,
+          helper: '先回应她说过的话，而不是急着介绍自己。'
+        },
+        {
+          messages: [`<div class="bubble left">我会觉得，慢一点没关系，但不能像在空中聊天。</div>`, `<div class="bubble right">对，我也不是想要秒回，我只是想知道对方真的在。</div>`, `<div class="bubble left">那你更喜欢文字一点，还是会想听见声音？</div>`],
+          label: '关系正在从破冰走向真实交流',
+          action: '继续往前',
+          nextProgress: 86,
+          nextTrust: 74,
+          nextStage: 2,
+          helper: '现在适合问一个具体但不会有压迫感的问题。'
+        },
+        {
+          messages: [`<div class="bubble left">其实我会更喜欢慢一点，但不是敷衍那种慢。</div>`, `<div class="bubble right">我懂，我也不想被热情地敷衍。</div>`, `<div class="bubble left">那我们好像都适合从这种慢慢讲真话开始。</div>`],
+          label: '你们已经完成了几轮有效往返',
+          action: '完成解锁',
+          nextProgress: 100,
+          nextTrust: 88,
+          nextStage: 3,
+          helper: '这时再出现完整画像，会更像真正看见一个人。'
+        }
+      ];
+      const current = stages[Math.min(state.chatMoments, 2)];
+      app.innerHTML = `
+        ${topbar('深聊','先用回应建立关系，不急着交换所有信息。')}
+        ${hero('Chat Begins','先听见彼此，再逐渐看见彼此','照片不是入口，回应才是。')}
+      `;
+      const chat = document.createElement('div');
+      chat.className = 'card';
+      chat.innerHTML = `
+        <div class="chat-list">${current.messages.join('')}</div>
+        <div class="voice-pill">🎙️ ${current.label}</div>
+        <div class="tiny" style="margin-top:10px">${current.helper}</div>
+      `;
+      app.appendChild(chat);
+      const progress = document.createElement('div');
+      progress.className = 'card soft';
+      progress.innerHTML = `
+        <div class="row"><div><div class="eyebrow">Unlock Progress</div><h3 style="margin-top:8px">画像解锁程度</h3></div><div style="font-size:24px">${state.unlockedAll ? '🔓' : '🔒'}</div></div>
+        <div class="face-wrap"><div class="face" style="--blur:${state.unlockedAll ? 0 : Math.max(2, 18 - state.unlockProgress/7)}px"><div class="face-label">${state.unlockedAll ? '100% 完整解锁' : state.unlockProgress + '% 已解锁'}</div></div></div>
+        <div class="bar"><div style="width:${state.unlockProgress}%"></div></div>
+        <div class="tiny">随着回应质量、往返稳定度和信任值上涨，完整画像才会慢慢出现。</div>
+      `;
+      const actionBtn = button(current.action, state.chatMoments >= 2 ? 'btn-primary' : 'btn-mint', () => {
+        state.unlockProgress = current.nextProgress;
+        state.trustScore = current.nextTrust;
+        state.chatMoments = current.nextStage;
+        if(current.nextProgress >= 100){
+          state.unlockedAll = true;
+          state.firstDateReady = true;
+          state.tab = 'progress';
+        }
+        render();
+      });
+      actionBtn.style.marginTop = '12px';
+      progress.appendChild(actionBtn);
+      app.appendChild(progress);
+    }
+
+    function renderAI(){
+      setStatus('镜像建议');
+      const profile = buildProfile();
+      app.innerHTML = `
+        ${topbar('镜像','把这段关系的节奏说清楚。')}
+        ${hero('Mirror', '你们更适合这样开始', `${tagList(profile.tags, 'mint')}`, 'ai')}
+      `;
+      const c = document.createElement('div');
+      c.className = 'card';
+      c.innerHTML = `
+        <div class="mini-stack">
+          <div class="micro">更适合从 ${getChoice('entry').label} 进入，不建议一开始就高强度表达。</div>
+          <div class="micro">你更舒服的推进方式是：${getChoice('pace').label}，所以稳定回应比热烈轰炸更重要。</div>
+          <div class="micro">现在最适合围绕一个真实瞬间继续聊，而不是快速交换太多履历信息。</div>
+        </div>
+      `;
+      app.appendChild(c);
+      const avoid = document.createElement('div');
+      avoid.className = 'card soft';
+      avoid.innerHTML = `
+        <div style="font-size:15px;font-weight:700">先别这样做</div>
+        <div class="mini-stack" style="margin-top:10px">
+          <div class="micro">别一上来就问太私密的内容。</div>
+          <div class="micro">别把聊天变成问答清单。</div>
+          <div class="micro">先接住对方，再讲自己。</div>
+        </div>
+      `;
+      app.appendChild(avoid);
+      app.appendChild(document.createElement('div')).className = 'spacer';
+      const row = document.createElement('div');
+      row.className = 'grid-2';
+      row.appendChild(button('回到聊天', 'btn-secondary', () => { state.focus = 'tabs'; state.tab = 'chat'; render(); }));
+      row.appendChild(button('回到首页', 'btn-mint', () => { state.focus = 'tabs'; state.tab = 'home'; render(); }));
+      app.appendChild(row);
+    }
+
+    function renderProgress(){
+      setStatus(state.unlockedAll ? '已解锁' : '关系推进中');
+      app.innerHTML = `
+        ${topbar('进展','不是一下子匹配成功，而是一步步看见彼此。')}
+        ${hero('关系进展', state.unlockedAll ? '你们已经完成了完整解锁。' : '这段关系还在慢慢长出来。', `${tagList(['夜晚回答','晨间回声','认真连接'])}`, 'echo')}
+      `;
+      const box = document.createElement('div');
+      box.className = 'card';
+      box.innerHTML = `
+        <div class="metric-grid">
+          <div class="metric"><div class="tiny">画像解锁</div><strong>${state.unlockProgress}%</strong><div class="tiny" style="margin-top:4px">来自真实往返质量</div></div>
+          <div class="metric"><div class="tiny">信任值</div><strong>${state.trustScore}</strong><div class="tiny" style="margin-top:4px">到 80 后开启见面建议</div></div>
+        </div>
+        <div class="bar"><div style="width:${Math.min(100, state.trustScore)}%"></div></div>
+        <div class="tiny">现在更适合继续深聊，或考虑第一次见面。</div>
+      `;
+      app.appendChild(box);
+      const summary = document.createElement('div');
+      summary.className = 'card soft';
+      summary.innerHTML = `
+        <div class="mini-stack">
+          <div class="micro">先回答问题，不先滑脸。</div>
+          <div class="micro">清晨只收到一段值得听的回声。</div>
+          <div class="micro">通过真实往返，逐步解锁画像。</div>
+        </div>
+      `;
+      app.appendChild(summary);
+      const closing = document.createElement('div');
+      closing.className = 'card';
+      closing.style.background = 'linear-gradient(180deg,#2457d6 0%, #4d86ff 100%)';
+      closing.style.color = 'white';
+      closing.innerHTML = `<div style="font-size:22px;font-weight:700">${BRAND.cn}</div><div style="margin-top:8px;font-size:15px;line-height:1.7;opacity:.95">${BRAND.closingCn}</div><div style="margin-top:12px;font-size:13px;opacity:.86">${BRAND.en} · Save your place for the right one.</div>`;
+      app.appendChild(closing);
+      app.appendChild(document.createElement('div')).className = 'spacer';
+      const row = document.createElement('div');
+      row.className = 'grid-2';
+      row.appendChild(button('继续深聊', 'btn-secondary', () => { state.tab = 'chat'; render(); }));
+      const dateBtn = button('看见面建议', state.firstDateReady ? 'btn-primary' : 'btn-secondary', () => { state.focus = 'date'; render(); });
+      if(!state.firstDateReady) dateBtn.disabled = true;
+      row.appendChild(dateBtn);
+      app.appendChild(row);
+    }
+
+    function renderDatePlan(){
+      setStatus('见面建议');
+      app.innerHTML = `
+        ${topbar('第一次见面建议','关系准备好之后，再帮你往线下走。')}
+        ${hero('First Date Plan','现在可以考虑从线上走到线下了','系统不会催你见面，只会在你们都准备得差不多时给出更轻松的建议。','warm')}
+      `;
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="mini-stack">
+          <div class="micro">☕ 白天咖啡店：更适合你们这种慢热但回应稳定的关系。</div>
+          <div class="micro">🚶 先短时见面：建议 60–90 分钟，给彼此留余地。</div>
+          <div class="micro">💬 开场话题：从“那段回声最打动你的地方”开始。</div>
+        </div>
+      `;
+      app.appendChild(card);
+      const safety = document.createElement('div');
+      safety.className = 'card soft';
+      safety.innerHTML = `
+        <div class="mini-stack">
+          <div class="micro">第一次见面优先公共空间。</div>
+          <div class="micro">先短后长，给彼此再次见面的空间。</div>
+        </div>
+      `;
+      app.appendChild(safety);
+      app.appendChild(document.createElement('div')).className = 'spacer';
+      const row = document.createElement('div');
+      row.className = 'grid-2';
+      row.appendChild(button('返回进展', 'btn-secondary', () => { state.focus = 'tabs'; state.tab = 'progress'; render(); }));
+      row.appendChild(button('回到聊天', 'btn-primary', () => { state.focus = 'tabs'; state.tab = 'chat'; render(); }));
+      app.appendChild(row);
+    }
+
+    function renderProfile(){
+      setStatus('个人画像');
+      const profile = buildProfile();
+      const linkedTitles = state.linkedPlatforms.map(id => (socialPlatforms.find(item => item.id === id) || { title: id }).title);
+      app.innerHTML = `
+        ${topbar('我的', BRAND.cn + ' · ' + BRAND.sloganCn)}
+        <div class="card">
+          <div style="font-size:18px;font-weight:700">我的镜像画像</div>
+          <div class="tiny" style="margin-top:6px">${profile.title}</div>
+          <div style="margin-top:10px">${tagList(profile.tags,'mint')}</div>
+        </div>
+      `;
+      const linked = document.createElement('div');
+      linked.className = 'card soft';
+      linked.innerHTML = `<div style="font-size:15px;font-weight:700">已连接来源</div><div class="tiny" style="margin-top:8px">${linkedTitles.length ? linkedTitles.join(' · ') : '暂未连接额外来源'}</div>`;
+      app.appendChild(linked);
+      const pref = document.createElement('div');
+      pref.className = 'card';
+      pref.innerHTML = `<div class="tiny">${profile.summary}</div>`;
+      app.appendChild(pref);
+      const privacy = document.createElement('div');
+      privacy.className = 'card soft';
+      privacy.innerHTML = `
+        <div style="font-size:15px;font-weight:700">隐私状态</div>
+        <div class="mini-stack" style="margin-top:10px">
+          <div class="micro">仅生成摘要：${state.privacy.explainOnly ? '已开启' : '未开启'}</div>
+          <div class="micro">隐藏原内容：${state.privacy.hideRawData ? '已开启' : '未开启'}</div>
+          <div class="micro">可随时断开授权：${state.privacy.deleteAnytime ? '已开启' : '未开启'}</div>
+        </div>
+      `;
+      app.appendChild(privacy);
+      const slots = document.createElement('div');
+      slots.className = 'card';
+      slots.innerHTML = `<div style="font-size:15px;font-weight:700">聊天位置</div><div class="tiny" style="margin-top:6px">当前已占用 ${state.slotsUsed} / 3 个位置。</div>${slotGrid()}`;
+      app.appendChild(slots);
+    }
+
+    render();
+  </script>
+</body>
+</html>
